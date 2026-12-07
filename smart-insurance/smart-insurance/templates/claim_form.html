@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>File a Claim</h1>
+<div class="panel"><form class="grid" method="post">
+<label>Policy<select name="policy_id">{% for p in policies %}<option value="{{ p.id }}">{{ p.policy_number }} – {{ p.customer_name }} ({{ p.policy_type }})</option>{% endfor %}</select></label>
+<label>Claim date<input type="date" name="claim_date" value="{{ today }}" required></label>
+<label>Amount<input type="number" name="amount" min="1" step="0.01" required></label>
+<label>Description<textarea name="description" rows="3"></textarea></label>
+<label>&nbsp;<button>Submit Claim</button></label></form></div>
+{% endblock %}

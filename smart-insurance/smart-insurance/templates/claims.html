@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><h1>Claims</h1><a class="btn" href="{{ url_for('new_claim') }}">+ File Claim</a></div>
+<table><tr><th>#</th><th>Policy</th><th>Customer</th><th>Date</th><th>Amount</th><th>Description</th><th>Status</th><th>Update</th></tr>
+{% for c in claims %}<tr><td>{{ c.id }}</td><td>{{ c.policy_number }}</td><td>{{ c.customer_name }}</td><td>{{ c.claim_date }}</td>
+<td>{{ "{:,.2f}".format(c.amount) }}</td><td>{{ c.description or '' }}</td>
+<td><span class="badge {{ c.status }}">{{ c.status }}</span></td>
+<td><form class="inline" method="post" action="{{ url_for('claim_status', cid=c.id) }}">
+<select name="status">{% for s in statuses %}<option {{ 'selected' if s==c.status }}>{{ s }}</option>{% endfor %}</select> <button>Save</button></form></td></tr>
+{% else %}<tr><td colspan="8">No claims yet.</td></tr>{% endfor %}</table>
+{% endblock %}

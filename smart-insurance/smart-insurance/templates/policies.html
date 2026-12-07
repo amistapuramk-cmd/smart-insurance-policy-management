@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="bar"><h1>Policies</h1>
+<form method="get"><input name="q" placeholder="Search name / number / type" value="{{ q }}"> <button>Search</button></form>
+<a class="btn" href="{{ url_for('new_policy') }}">+ New Policy</a></div>
+<table><tr><th>Number</th><th>Customer</th><th>Type</th><th>Coverage</th><th>Premium</th><th>Term</th><th>Ends</th><th>Status</th><th></th></tr>
+{% for p in policies %}<tr><td>{{ p.policy_number }}</td><td>{{ p.customer_name }}</td><td>{{ p.policy_type }}</td>
+<td>{{ "{:,.0f}".format(p.coverage_amount) }}</td><td>{{ "{:,.2f}".format(p.premium) }}</td><td>{{ p.term_years }}y</td><td>{{ p.end_date }}</td>
+<td><span class="badge {{ p.status.split()[0] }}">{{ p.status }}</span></td>
+<td><form class="inline" method="post" action="{{ url_for('renew_policy', pid=p.id) }}"><button class="ok">Renew</button></form>
+<form class="inline" method="post" action="{{ url_for('delete_policy', pid=p.id) }}" onsubmit="return confirm('Delete policy?')"><button class="danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="9">No policies found.</td></tr>{% endfor %}</table>
+{% endblock %}

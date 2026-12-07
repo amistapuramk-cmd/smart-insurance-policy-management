@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<h1>New Policy</h1>
+{% if not customers %}<div class="panel">Add a <a href="{{ url_for('customers') }}">customer</a> first.</div>{% else %}
+<div class="panel"><form class="grid" method="post" id="pf">
+<label>Customer<select name="customer_id">{% for c in customers %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+<label>Policy type<select name="policy_type">{% for t in types %}<option>{{ t }}</option>{% endfor %}</select></label>
+<label>Coverage amount<input type="number" name="coverage_amount" min="1" step="1000" value="500000" required></label>
+<label>Risk level<select name="risk_level">{% for r in risks %}<option {{ 'selected' if r=='Medium' }}>{{ r }}</option>{% endfor %}</select></label>
+<label>Term (years)<input type="number" name="term_years" min="1" max="30" value="1" required></label>
+<label>Start date<input type="date" name="start_date" value="{{ today }}" required></label>
+<div style="grid-column:1/-1"><div class="quote">Estimated premium: <span id="q">–</span></div><button>Create Policy</button></div>
+</form></div>
+<script>
+const f=document.getElementById('pf'),q=document.getElementById('q');
+async function quote(){
+  const p=new URLSearchParams(new FormData(f));
+  const r=await fetch('/api/premium?'+p);
+  if(!r.ok){q.textContent='–';return}
+  const d=await r.json();
+  q.textContent=d.premium.toLocaleString(undefined,{minimumFractionDigits:2});
+}
+f.addEventListener('input',quote);quote();
+</script>{% endif %}
+{% endblock %}

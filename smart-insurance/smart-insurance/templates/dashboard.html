@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<div class="cards">
+<div class="card"><div class="num">{{ stats.customers }}</div><div class="lbl">Customers</div></div>
+<div class="card"><div class="num">{{ stats.active }} / {{ stats.policies }}</div><div class="lbl">Live / Total Policies</div></div>
+<div class="card"><div class="num">{{ "{:,.0f}".format(stats.premium) }}</div><div class="lbl">Premium on Live Policies</div></div>
+<div class="card"><div class="num">{{ stats.pending_claims }}</div><div class="lbl">Pending Claims</div></div>
+</div>
+<h2>⏰ Renewals due within 30 days</h2>
+{% if expiring %}
+<table><tr><th>Policy</th><th>Customer</th><th>Type</th><th>Ends</th><th>Days left</th></tr>
+{% for p in expiring %}<tr><td>{{ p.policy_number }}</td><td>{{ p.customer_name }}</td><td>{{ p.policy_type }}</td><td>{{ p.end_date }}</td><td>{{ p.days_left }}</td></tr>{% endfor %}
+</table>
+{% else %}<div class="panel">No policies are expiring soon.</div>{% endif %}
+{% endblock %}
